@@ -70,10 +70,7 @@ export default async function RevealPage({ params }: RevealPageProps) {
         </header>
 
         {result.kind === "revealed" ? (
-          <RevealMatchCard
-            personName={result.personName}
-            matchName={result.matchName}
-          />
+          <RevealMatchCard token={token} personName={result.personName} />
         ) : result.kind === "draw_pending" ? (
           <Card className="w-full">
             <CardHeader>

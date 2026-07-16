@@ -1,4 +1,5 @@
 import type { ApiErrorResponse, ApiResult } from "@/lib/types";
+import type { RevealResult } from "@/server/services/people";
 
 type RequestOptions = {
   method?: "GET" | "POST" | "PUT" | "DELETE";
@@ -60,6 +61,12 @@ export async function apiRequest<T>(
     data: payload as T,
     status: response.status,
   };
+}
+
+export async function getReveal(token: string) {
+  return apiRequest<{ reveal: RevealResult }>(
+    `/api/reveal/${encodeURIComponent(token)}`,
+  );
 }
 
 export async function adminLogin(email: string, password: string) {
