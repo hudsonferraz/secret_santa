@@ -42,3 +42,8 @@ next-env.d.ts
 
 # prisma generated client
 /src/generated/prisma
+
+# Spec Kit working files stay local while a feature is in progress - never commit new specs.
+# (Specs committed before this rule stay tracked.)
+specs/
+.specify/
